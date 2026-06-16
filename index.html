@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Pembelajaran – Keanekaragaman Hayati | Kelas X SMA</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep:  #1B5E20;
+    --green-mid:   #2E7D32;
+    --green-soft:  #4CAF50;
+    --green-pale:  #C8E6C9;
+    --green-bg:    #F1F8F1;
+    --blue-deep:   #01579B;
+    --blue-soft:   #0288D1;
+    --blue-pale:   #B3E5FC;
+    --amber:       #F9A825;
+    --amber-pale:  #FFF8E1;
+    --earth:       #5D4037;
+    --cream:       #FAFDF5;
+    --white:       #FFFFFF;
+    --text-dark:   #1A2E1A;
+    --text-mid:    #3E4E3E;
+    --text-soft:   #6B7C6B;
+    --border:      #D4E8D4;
+    --radius-sm:   6px;
+    --radius-md:   12px;
+    --radius-lg:   20px;
+    --shadow-sm:   0 2px 8px rgba(27,94,32,.10);
+    --shadow-md:   0 6px 24px rgba(27,94,32,.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow: hidden;
+  }
+
+  /* ── ROOT LAYOUT 16:9 wrapper ─────────────────────────────── */
+  .stage {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+  }
+
+  /* ── TOP HEADER BAR ────────────────────────────────────────── */
+  .top-bar {
+    flex-shrink: 0;
+    height: 62px;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, var(--blue-deep) 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,.25);
+  }
+  .top-bar::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='62' viewBox='0 0 120 62'%3E%3Ccircle cx='10' cy='10' r='30' fill='rgba(255,255,255,.04)'/%3E%3Ccircle cx='100' cy='50' r='40' fill='rgba(255,255,255,.03)'/%3E%3C/svg%3E") repeat-x center / auto 100%;
+  }
+  .top-bar .leaf-deco {
+    position: absolute; right: 18px; top: 4px; opacity: .18; font-size: 48px; line-height:1;
+    pointer-events: none;
+  }
+  .school-logo {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    z-index:1;
+  }
+  .header-titles { z-index:1; flex:1 }
+  .header-titles h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    letter-spacing: .3px;
+  }
+  .header-titles .sub {
+    font-size: 10.5px; color: rgba(255,255,255,.78);
+    margin-top: 1px; font-weight: 500;
+  }
+  .header-badges { display: flex; gap: 6px; z-index:1; }
+  .badge {
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 10px; font-weight: 700;
+    border: 1.5px solid rgba(255,255,255,.35);
+    color: var(--white);
+    background: rgba(255,255,255,.12);
+    white-space: nowrap;
+  }
+  .badge.amber { background: var(--amber); border-color: var(--amber); color: var(--text-dark); }
+
+  /* ── SPLIT BODY ────────────────────────────────────────────── */
+  .split-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+  }
+
+  /* ── LEFT PANEL ────────────────────────────────────────────── */
+  .left-panel {
+    width: 50%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+    border-right: 2px solid var(--border);
+    overflow: hidden;
+  }
+
+  /* Nav tabs */
+  .tab-nav {
+    flex-shrink: 0;
+    display: flex;
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 4px 8px;
+    border: none; background: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--text-soft);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all .2s;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .tab-btn .tab-icon { font-size: 16px; }
+  .tab-btn.active { color: var(--green-mid); border-bottom-color: var(--green-mid); background: var(--green-bg); }
+  .tab-btn:hover:not(.active) { color: var(--green-soft); background: #f5faf5; }
+
+  /* Scrollable content area */
+  .tab-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px 20px;
+    scroll-behavior: smooth;
+  }
+  .tab-content::-webkit-scrollbar { width: 5px; }
+  .tab-content::-webkit-scrollbar-track { background: var(--green-bg); }
+  .tab-content::-webkit-scrollbar-thumb { background: var(--green-pale); border-radius: 10px; }
+
+  /* Tab panes */
+  .pane { display: none; }
+  .pane.active { display: block; }
+
+  /* ── TUJUAN PEMBELAJARAN ───────────────────────────────────── */
+  .tp-hero {
+    background: linear-gradient(135deg, var(--green-deep), var(--blue-deep));
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    position: relative; overflow: hidden;
+  }
+  .tp-hero::after {
+    content: '🌿';
+    position: absolute; right: 14px; bottom: 6px;
+    font-size: 48px; opacity: .18;
+  }
+  .tp-hero .phase-chip {
+    display: inline-block;
+    background: var(--amber); color: var(--text-dark);
+    font-size: 10px; font-weight: 800;
+    padding: 2px 10px; border-radius: 20px; margin-bottom: 8px;
+    letter-spacing: .5px;
+  }
+  .tp-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; color: var(--white);
+    margin-bottom: 4px;
+  }
+  .tp-hero p {
+    font-size: 10.5px; color: rgba(255,255,255,.78); line-height: 1.5;
+  }
+
+  .tp-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-left: 4px solid var(--green-soft);
+    box-shadow: var(--shadow-sm);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .tp-card .tp-num {
+    width: 26px; height: 26px; flex-shrink: 0;
+    background: var(--green-soft); color: var(--white);
+    border-radius: 50%;
+    font-size: 11px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tp-card .tp-text { font-size: 11.5px; line-height: 1.55; color: var(--text-mid); }
+  .tp-card .tp-text strong { color: var(--green-deep); }
+
+  .cp-info {
+    background: var(--amber-pale);
+    border: 1.5px solid #FFE082;
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 10.5px; color: var(--earth);
+    line-height: 1.55;
+  }
+  .cp-info strong { display: block; margin-bottom: 3px; color: var(--earth); font-size: 11px; }
+
+  /* ── MATERI ────────────────────────────────────────────────── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; color: var(--green-deep);
+    margin: 14px 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--green-pale);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .section-title .icon { font-size: 18px; }
+
+  .materi-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+    border-top: 3px solid var(--green-soft);
+  }
+  .materi-card h4 {
+    font-size: 12px; font-weight: 800;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .materi-card p {
+    font-size: 11px; line-height: 1.65; color: var(--text-mid);
+    margin-bottom: 6px;
+  }
+  .materi-card p:last-child { margin-bottom: 0; }
+
+  .info-box {
+    background: var(--blue-pale);
+    border-left: 3px solid var(--blue-soft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 10.5px; line-height: 1.6; color: var(--blue-deep);
+  }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .tag {
+    background: var(--green-pale); color: var(--green-deep);
+    border-radius: 20px; padding: 2px 9px;
+    font-size: 10px; font-weight: 700;
+  }
+  .tag.blue { background: var(--blue-pale); color: var(--blue-deep); }
+  .tag.amber { background: var(--amber-pale); color: var(--earth); }
+
+  .level-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 6px;
+    margin-top: 8px;
+  }
+  .level-item {
+    background: var(--green-bg);
+    border-radius: var(--radius-sm);
+    padding: 8px 8px;
+    text-align: center;
+    border: 1.5px solid var(--border);
+  }
+  .level-item .li-icon { font-size: 22px; }
+  .level-item .li-label {
+    font-size: 10px; font-weight: 800; color: var(--green-deep);
+    margin: 2px 0 1px; display: block;
+  }
+  .level-item .li-desc {
+    font-size: 9px; color: var(--text-soft); line-height: 1.4;
+  }
+
+  /* ── EVALUASI ──────────────────────────────────────────────── */
+  .eval-header {
+    background: linear-gradient(135deg, var(--blue-deep), var(--green-mid));
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .eval-header .eval-icon { font-size: 32px; }
+  .eval-header .eval-info h3 { font-size: 14px; color: var(--white); font-weight: 800; }
+  .eval-header .eval-info p { font-size: 10px; color: rgba(255,255,255,.78); margin-top: 2px; }
+
+  .progress-bar-wrap {
+    background: var(--border); border-radius: 8px; height: 6px;
+    margin-bottom: 14px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 8px;
+    background: linear-gradient(90deg, var(--green-soft), var(--amber));
+    transition: width .4s ease;
+  }
+  .progress-label {
+    font-size: 10px; color: var(--text-soft); margin-bottom: 6px;
+    display: flex; justify-content: space-between;
+  }
+
+  .q-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--border);
+    display: none;
+  }
+  .q-card.active-q { display: block; }
+  .q-num {
+    font-size: 10px; font-weight: 800; color: var(--green-soft);
+    text-transform: uppercase; letter-spacing: .8px; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .q-num::before {
+    content: '';
+    width: 18px; height: 18px;
+    background: var(--green-soft); color: white;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800;
+  }
+  .q-text {
+    font-size: 12px; line-height: 1.65; color: var(--text-dark);
+    font-weight: 600; margin-bottom: 10px;
+  }
+
+  .option-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    cursor: pointer; padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--green-bg);
+    transition: all .18s;
+    font-size: 11px; line-height: 1.5; color: var(--text-mid);
+  }
+  .option-item:hover { border-color: var(--green-soft); background: var(--white); }
+  .option-item input[type=radio] { display: none; }
+  .opt-label {
+    width: 20px; height: 20px; flex-shrink: 0;
+    border-radius: 50%; border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; color: var(--text-soft);
+    background: var(--white); transition: all .18s;
+  }
+  .option-item.selected { border-color: var(--green-mid); background: #E8F5E9; }
+  .option-item.selected .opt-label { background: var(--green-mid); border-color: var(--green-mid); color: white; }
+  .option-item.correct { border-color: var(--green-soft); background: #E8F5E9; }
+  .option-item.correct .opt-label { background: var(--green-soft); border-color: var(--green-soft); color: white; }
+  .option-item.wrong { border-color: #EF5350; background: #FFEBEE; }
+  .option-item.wrong .opt-label { background: #EF5350; border-color: #EF5350; color: white; }
+
+  .q-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px; gap: 8px;
+  }
+  .btn {
+    padding: 7px 16px; border-radius: 20px;
+    border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px; font-weight: 800;
+    transition: all .18s;
+  }
+  .btn-outline {
+    background: transparent; border: 2px solid var(--green-mid);
+    color: var(--green-mid);
+  }
+  .btn-outline:hover { background: var(--green-mid); color: white; }
+  .btn-primary {
+    background: var(--green-mid); color: white;
+  }
+  .btn-primary:hover { background: var(--green-deep); }
+  .btn-amber {
+    background: var(--amber); color: var(--text-dark);
+  }
+  .btn-amber:hover { background: #F57F17; color: white; }
+
+  .q-dot-nav {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    margin-bottom: 10px;
+  }
+  .q-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--white); cursor: pointer;
+    font-size: 9px; font-weight: 800; color: var(--text-soft);
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s;
+  }
+  .q-dot.answered { background: var(--green-pale); border-color: var(--green-soft); color: var(--green-deep); }
+  .q-dot.current { background: var(--green-mid); border-color: var(--green-mid); color: white; }
+  .q-dot.correct-dot { background: var(--green-soft); border-color: var(--green-soft); color: white; }
+  .q-dot.wrong-dot { background: #EF5350; border-color: #EF5350; color: white; }
+
+  /* Score card */
+  .score-card {
+    display: none;
+    text-align: center; padding: 20px 16px;
+  }
+  .score-card.show { display: block; }
+  .score-circle {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: conic-gradient(var(--green-soft) 0%, var(--green-pale) 0%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+    position: relative;
+    box-shadow: var(--shadow-md);
+  }
+  .score-inner {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: white;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .score-num { font-size: 22px; font-weight: 800; color: var(--green-deep); line-height: 1; }
+  .score-label { font-size: 9px; color: var(--text-soft); }
+  .score-msg { font-size: 13px; font-weight: 700; color: var(--green-deep); margin-bottom: 6px; }
+  .score-sub { font-size: 11px; color: var(--text-soft); margin-bottom: 14px; }
+
+  /* ── RIGHT PANEL ───────────────────────────────────────────── */
+  .right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--green-deep);
+    overflow: hidden;
+    position: relative;
+  }
+  .ar-header {
+    flex-shrink: 0;
+    background: rgba(0,0,0,.35);
+    padding: 8px 16px;
+    display: flex; align-items: center; gap: 10px;
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    z-index: 2;
+  }
+  .ar-header .ar-badge {
+    background: var(--green-soft);
+    color: white; font-size: 10px; font-weight: 800;
+    padding: 3px 10px; border-radius: 20px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .ar-header .ar-badge::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: white; animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform: scale(1); }
+    50% { opacity:.5; transform: scale(1.4); }
+  }
+  .ar-header .ar-title { color: white; font-size: 12px; font-weight: 700; flex:1; }
+  .ar-header .ar-hint { color: rgba(255,255,255,.65); font-size: 10px; }
+
+  .ar-iframe-wrap {
+    flex: 1;
+    position: relative;
+    background: #0a2e0a;
+  }
+  .ar-iframe-wrap iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+  .ar-overlay-hint {
+    position: absolute;
+    bottom: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
+    color: white; font-size: 10px; font-weight: 600;
+    padding: 6px 14px; border-radius: 20px;
+    pointer-events: none;
+    border: 1px solid rgba(255,255,255,.15);
+    white-space: nowrap;
+    z-index: 3;
+  }
+
+  /* ── FOOTER BAR ────────────────────────────────────────────── */
+  .footer-bar {
+    flex-shrink: 0;
+    height: 28px;
+    background: var(--green-deep);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px;
+  }
+  .footer-bar span {
+    font-size: 9.5px; color: rgba(255,255,255,.65); font-weight: 600;
+  }
+  .footer-bar .footer-dots { display: flex; gap: 5px; }
+  .footer-bar .footer-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,.25);
+  }
+  .footer-bar .footer-dot.on { background: var(--green-soft); }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- TOP HEADER -->
+  <div class="top-bar">
+    <div class="school-logo">🌿</div>
+    <div class="header-titles">
+      <h1>Keanekaragaman Hayati – Kelas X SMA Fase E</h1>
+      <div class="sub">Penyusun: Virgiani Pangestika Fajrin, M.Pd. &nbsp;|&nbsp; SMA Yuppentek 1 Tangerang</div>
+    </div>
+    <div class="header-badges">
+      <div class="badge">Biologi</div>
+      <div class="badge">Fase E</div>
+      <div class="badge amber">Kelas X</div>
+    </div>
+    <div class="leaf-deco">🍃</div>
+  </div>
+
+  <!-- SPLIT BODY -->
+  <div class="split-body">
+
+    <!-- ── LEFT PANEL ─────────────────────────────────────────── -->
+    <div class="left-panel">
+
+      <!-- Tab Navigation -->
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('tp', this)">
+          <span class="tab-icon">🎯</span>Tujuan
+        </button>
+        <button class="tab-btn" onclick="switchTab('materi', this)">
+          <span class="tab-icon">📖</span>Materi
+        </button>
+        <button class="tab-btn" onclick="switchTab('eval', this)">
+          <span class="tab-icon">📝</span>Evaluasi
+        </button>
+      </div>
+
+      <!-- Scrollable Content -->
+      <div class="tab-content">
+
+        <!-- ── TUJUAN PEMBELAJARAN ── -->
+        <div class="pane active" id="pane-tp">
+          <div class="tp-hero">
+            <div class="phase-chip">⭐ FASE E · KURIKULUM MERDEKA</div>
+            <h2>Tujuan Pembelajaran</h2>
+            <p>Peserta didik mampu memahami, menganalisis, dan menerapkan konsep keanekaragaman hayati dalam kehidupan sehari-hari serta upaya pelestariannya.</p>
+          </div>
+
+          <div class="tp-card">
+            <div class="tp-num">1</div>
+            <div class="tp-text">Peserta didik dapat <strong>menjelaskan konsep keanekaragaman hayati</strong> pada tingkat gen, jenis, dan ekosistem dengan memberikan contoh yang tepat dari lingkungan sekitarnya.</div>
+          </div>
+          <div class="tp-card">
+            <div class="tp-num">2</div>
+            <div class="tp-text">Peserta didik dapat <strong>membedakan keanekaragaman hayati tingkat gen, jenis, dan ekosistem</strong> berdasarkan ciri-ciri dan contoh organisme yang diamati.</div>
+          </div>
+          <div class="tp-card">
+            <div class="tp-num">3</div>
+            <div class="tp-text">Peserta didik dapat <strong>mengidentifikasi persebaran flora dan fauna di Indonesia</strong> berdasarkan garis Wallace dan garis Weber serta kaitannya dengan kondisi geografis.</div>
+          </div>
+          <div class="tp-card">
+            <div class="tp-num">4</div>
+            <div class="tp-text">Peserta didik dapat <strong>menganalisis ancaman terhadap keanekaragaman hayati</strong> dan mengusulkan solusi nyata sebagai bentuk kepedulian terhadap lingkungan.</div>
+          </div>
+          <div class="tp-card">
+            <div class="tp-num">5</div>
+            <div class="tp-text">Peserta didik dapat <strong>mengevaluasi upaya pelestarian keanekaragaman hayati</strong> baik secara in situ maupun ex situ di Indonesia.</div>
+          </div>
+
+          <div class="cp-info">
+            <strong>📌 Capaian Pembelajaran (CP) – Fase E</strong>
+            Peserta didik memiliki kemampuan menciptakan solusi atas permasalahan-permasalahan berdasarkan isu lokal, nasional atau global terkait pemahaman keanekaragaman makhluk hidup dan peranannya, virus dan peranannya, inovasi teknologi biologi, komponen ekosistem dan interaksi antar komponen serta perubahan lingkungan.
+          </div>
+
+          <div class="section-title" style="margin-top:12px">
+            <span class="icon">🧩</span> Profil Pelajar Pancasila
+          </div>
+          <div class="tag-row">
+            <span class="tag">🌍 Berkebinekaan Global</span>
+            <span class="tag blue">🔬 Bernalar Kritis</span>
+            <span class="tag">🤝 Gotong Royong</span>
+            <span class="tag amber">💡 Kreatif</span>
+            <span class="tag blue">📚 Mandiri</span>
+          </div>
+        </div>
+
+        <!-- ── MATERI ── -->
+        <div class="pane" id="pane-materi">
+          <div class="section-title"><span class="icon">🌏</span> Pengertian Keanekaragaman Hayati</div>
+          <div class="materi-card">
+            <h4>🌱 Apa itu Keanekaragaman Hayati?</h4>
+            <p><strong>Keanekaragaman hayati (biodiversitas)</strong> adalah variasi kehidupan di Bumi, mulai dari tingkat molekuler hingga ekosistem. Keanekaragaman ini mencakup seluruh makhluk hidup — tumbuhan, hewan, jamur, mikroorganisme — beserta interaksinya dengan lingkungan.</p>
+            <div class="info-box">
+              💡 Indonesia merupakan negara <strong>megabiodiversitas</strong> kedua di dunia setelah Brasil, dengan ±28.000 spesies tumbuhan berbunga dan ribuan jenis fauna endemik.
+            </div>
+          </div>
+
+          <div class="section-title"><span class="icon">🧬</span> Tingkatan Keanekaragaman Hayati</div>
+          <div class="materi-card">
+            <h4>📊 Tiga Tingkat Keanekaragaman Hayati</h4>
+            <div class="level-grid">
+              <div class="level-item">
+                <div class="li-icon">🧬</div>
+                <span class="li-label">Tingkat Gen</span>
+                <div class="li-desc">Variasi dalam satu spesies. Contoh: variasi warna bunga mawar merah & putih.</div>
+              </div>
+              <div class="level-item">
+                <div class="li-icon">🦜</div>
+                <span class="li-label">Tingkat Jenis</span>
+                <div class="li-desc">Variasi antar spesies dalam genus yang sama. Contoh: Harimau, Singa, Macan Tutul.</div>
+              </div>
+              <div class="level-item">
+                <div class="li-icon">🌳</div>
+                <span class="li-label">Tingkat Ekosistem</span>
+                <div class="li-desc">Variasi tipe ekosistem. Contoh: hutan hujan, savana, terumbu karang, mangrove.</div>
+              </div>
+            </div>
+            <p style="margin-top:8px">Ketiga tingkat ini saling berkaitan. Keragaman ekosistem mendukung keragaman jenis, dan keragaman jenis mencerminkan keragaman gen dalam populasinya.</p>
+          </div>
+
+          <div class="section-title"><span class="icon">🗺️</span> Persebaran Flora & Fauna Indonesia</div>
+          <div class="materi-card">
+            <h4>📍 Garis Wallace & Garis Weber</h4>
+            <p>Alfred Russel Wallace membagi flora dan fauna Indonesia ke dalam tiga zona berdasarkan perbedaan karakteristik biologis:</p>
+            <div class="tag-row" style="margin-bottom:8px">
+              <span class="tag">🟩 Zona Barat (Asiatis)</span>
+              <span class="tag amber">🟨 Zona Peralihan (Wallacea)</span>
+              <span class="tag blue">🟦 Zona Timur (Australis)</span>
+            </div>
+            <div class="info-box">
+              <strong>Zona Barat (Asiatis):</strong> Sumatera, Jawa, Kalimantan — Gajah, Harimau, Orangutan, Rafflesia.<br>
+              <strong>Zona Peralihan:</strong> Sulawesi, Lombok — Anoa, Babirusa, Komodo, Burung Maleo.<br>
+              <strong>Zona Timur (Australis):</strong> Papua, Maluku — Kanguru Pohon, Cenderawasih, Kasuari.
+            </div>
+          </div>
+
+          <div class="section-title"><span class="icon">⚠️</span> Ancaman & Pelestarian</div>
+          <div class="materi-card">
+            <h4>🚨 Ancaman Keanekaragaman Hayati</h4>
+            <p>Berbagai faktor mengancam keanekaragaman hayati Indonesia:</p>
+            <div class="tag-row" style="margin-bottom:6px">
+              <span class="tag">🔥 Deforestasi</span>
+              <span class="tag">🏭 Polusi</span>
+              <span class="tag">🐾 Perburuan Liar</span>
+              <span class="tag blue">🌡️ Perubahan Iklim</span>
+              <span class="tag amber">🏗️ Alih Fungsi Lahan</span>
+            </div>
+          </div>
+          <div class="materi-card">
+            <h4>🛡️ Upaya Pelestarian</h4>
+            <p><strong>In Situ</strong> — Pelestarian di habitat asli: Taman Nasional, Cagar Alam, Suaka Margasatwa. Contoh: TN Ujung Kulon (Badak Jawa), TN Komodo.</p>
+            <p><strong>Ex Situ</strong> — Pelestarian di luar habitat asli: Kebun Binatang, Kebun Raya, Bank Gen. Contoh: Kebun Raya Bogor, Taman Safari.</p>
+            <div class="info-box">
+              🌿 Indonesia memiliki <strong>54 Taman Nasional</strong> yang tersebar di seluruh kepulauan sebagai bentuk komitmen pelestarian keanekaragaman hayati.
+            </div>
+          </div>
+        </div>
+
+        <!-- ── EVALUASI ── -->
+        <div class="pane" id="pane-eval">
+          <div class="eval-header">
+            <div class="eval-icon">📝</div>
+            <div class="eval-info">
+              <h3>Soal Evaluasi</h3>
+              <p>10 soal pilihan ganda · Pilih jawaban terbaik dari 5 opsi</p>
+            </div>
+          </div>
+
+          <div class="progress-label">
+            <span id="prog-label">Soal 1 dari 10</span>
+            <span id="prog-pct">0% selesai</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="prog-bar" style="width:0%"></div>
+          </div>
+
+          <div class="q-dot-nav" id="dot-nav"></div>
+
+          <!-- Questions injected by JS -->
+          <div id="q-container"></div>
+
+          <!-- Score card -->
+          <div class="score-card" id="score-card">
+            <div class="score-circle" id="score-circle">
+              <div class="score-inner">
+                <div class="score-num" id="score-num">0</div>
+                <div class="score-label">/ 100</div>
+              </div>
+            </div>
+            <div class="score-msg" id="score-msg">Selamat!</div>
+            <div class="score-sub" id="score-sub"></div>
+            <button class="btn btn-primary" onclick="resetQuiz()" style="margin:0 auto">🔄 Ulangi Kuis</button>
+          </div>
+        </div>
+
+      </div><!-- /tab-content -->
+    </div><!-- /left-panel -->
+
+    <!-- ── RIGHT PANEL (AR/3D) ──────────────────────────────── -->
+    <div class="right-panel">
+      <div class="ar-header">
+        <div class="ar-badge">🔴 LIVE</div>
+        <div class="ar-title">Simulasi 3D/AR — Keanekaragaman Hayati Indonesia</div>
+        <div class="ar-hint">Powered by Assemblr EDU</div>
+      </div>
+      <div class="ar-iframe-wrap">
+        <iframe
+          src="https://asblr.com/mZgSC1"
+          title="Simulasi 3D Keanekaragaman Hayati"
+          allowfullscreen
+          allow="xr-spatial-tracking; camera; microphone; accelerometer; gyroscope"
+          loading="lazy"
+        ></iframe>
+        <div class="ar-overlay-hint">🖱️ Geser & Perbesar untuk Eksplorasi · 📱 Scan QR untuk mode AR</div>
+      </div>
+    </div>
+
+  </div><!-- /split-body -->
+
+  <!-- FOOTER -->
+  <div class="footer-bar">
+    <span>© 2025 Virgiani Pangestika Fajrin, M.Pd. · SMA Yuppentek 1 Tangerang</span>
+    <div class="footer-dots">
+      <div class="footer-dot on"></div>
+      <div class="footer-dot on"></div>
+      <div class="footer-dot"></div>
+    </div>
+    <span>Kurikulum Merdeka · Fase E · Biologi Kelas X</span>
+  </div>
+
+</div><!-- /stage -->
+
+<script>
+// ── Tab Switch ────────────────────────────────────────────────
+function switchTab(id, btn) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pane-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Questions Data ────────────────────────────────────────────
+const questions = [
+  {
+    q: "Berikut ini yang merupakan contoh keanekaragaman hayati tingkat GEN adalah ...",
+    opts: [
+      "Perbedaan antara harimau dan singa",
+      "Variasi warna bulu pada anjing ras Labrador",
+      "Perbedaan ekosistem hutan hujan tropis dan savana",
+      "Perbedaan spesies burung parkit dan burung kenari",
+      "Perbedaan jenis tumbuhan di hutan mangrove dan hutan hujan"
+    ],
+    correct: 1
+  },
+  {
+    q: "Garis khayal yang memisahkan persebaran fauna tipe Asiatis dan tipe Peralihan di Indonesia disebut ...",
+    opts: [
+      "Garis Weber",
+      "Garis Lydekker",
+      "Garis Wallace",
+      "Garis Khatulistiwa",
+      "Garis Bujur"
+    ],
+    correct: 2
+  },
+  {
+    q: "Orangutan (Pongo pygmaeus) merupakan hewan endemik yang hanya dapat ditemukan di wilayah ...",
+    opts: [
+      "Papua dan Maluku",
+      "Sulawesi dan Nusa Tenggara",
+      "Kalimantan dan Sumatera",
+      "Jawa dan Bali",
+      "Lombok dan Sumbawa"
+    ],
+    correct: 2
+  },
+  {
+    q: "Pelestarian keanekaragaman hayati yang dilakukan DI habitat aslinya disebut pelestarian ...",
+    opts: [
+      "Ex situ",
+      "In vitro",
+      "In situ",
+      "Ex vitro",
+      "Konservasi aktif"
+    ],
+    correct: 2
+  },
+  {
+    q: "Indonesia dikenal sebagai negara megabiodiversitas karena ...",
+    opts: [
+      "Merupakan negara kepulauan terbesar di dunia",
+      "Memiliki keanekaragaman hayati yang sangat tinggi dan banyak spesies endemik",
+      "Terletak di garis khatulistiwa sehingga beriklim tropis",
+      "Memiliki jumlah penduduk terbesar keempat di dunia",
+      "Menjadi anggota ASEAN dan organisasi internasional lainnya"
+    ],
+    correct: 1
+  },
+  {
+    q: "Burung Cenderawasih dan Kanguru Pohon merupakan fauna yang termasuk dalam zona ...",
+    opts: [
+      "Asiatis",
+      "Peralihan (Wallacea)",
+      "Mediterania",
+      "Australis",
+      "Sub-tropis"
+    ],
+    correct: 3
+  },
+  {
+    q: "Kegiatan yang paling berpotensi mengancam keanekaragaman hayati hutan hujan tropis di Kalimantan adalah ...",
+    opts: [
+      "Pembangunan taman nasional",
+      "Program reboisasi massal",
+      "Alih fungsi hutan menjadi perkebunan kelapa sawit",
+      "Pembuatan koridor satwa liar",
+      "Penangkaran hewan langka"
+    ],
+    correct: 2
+  },
+  {
+    q: "Pernyataan yang BENAR tentang keanekaragaman hayati tingkat ekosistem adalah ...",
+    opts: [
+      "Merupakan variasi dalam satu spesies yang sama",
+      "Hanya terjadi pada organisme yang berada dalam satu genus",
+      "Mencakup variasi jenis habitat, komunitas, dan interaksi antar organisme",
+      "Ditentukan sepenuhnya oleh faktor genetik organisme",
+      "Hanya ditemukan di daerah beriklim tropis"
+    ],
+    correct: 2
+  },
+  {
+    q: "Berikut ini yang merupakan contoh pelestarian keanekaragaman hayati secara EX SITU adalah ...",
+    opts: [
+      "Taman Nasional Ujung Kulon",
+      "Suaka Margasatwa Baluran",
+      "Cagar Alam Gunung Gede Pangrango",
+      "Kebun Binatang dan Kebun Raya Bogor",
+      "Kawasan Konservasi Laut Raja Ampat"
+    ],
+    correct: 3
+  },
+  {
+    q: "Komodo (Varanus komodoensis) adalah spesies endemik Indonesia yang habitatnya dilindungi melalui ...",
+    opts: [
+      "Kebun Raya Bogor dan Taman Safari",
+      "Taman Nasional Komodo di Nusa Tenggara Timur",
+      "Cagar Alam Pulau Seram di Maluku",
+      "Taman Nasional Gunung Leuser di Aceh",
+      "Suaka Margasatwa Muara Angke di Jakarta"
+    ],
+    correct: 1
+  }
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let submitted = false;
+
+function buildQuiz() {
+  const container = document.getElementById('q-container');
+  const dotNav = document.getElementById('dot-nav');
+  container.innerHTML = '';
+  dotNav.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    // Question card
+    const card = document.createElement('div');
+    card.className = 'q-card' + (i === 0 ? ' active-q' : '');
+    card.id = 'q-' + i;
+
+    const labels = ['A','B','C','D','E'];
+    card.innerHTML = `
+      <div class="q-num" style="--n:'${i+1}'">Soal ${i+1} dari ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <ul class="option-list" id="opts-${i}">
+        ${q.opts.map((opt,j) => `
+          <li class="option-item" id="opt-${i}-${j}" onclick="selectOption(${i},${j})">
+            <div class="opt-label">${labels[j]}</div>
+            <span>${opt}</span>
+          </li>
+        `).join('')}
+      </ul>
+      <div class="q-nav">
+        <button class="btn btn-outline" onclick="navigate(-1)" ${i===0?'style="opacity:.4;pointer-events:none"':''}>← Sebelumnya</button>
+        <span id="nav-center-${i}"></span>
+        ${i < questions.length-1
+          ? `<button class="btn btn-primary" onclick="navigate(1)">Berikutnya →</button>`
+          : `<button class="btn btn-amber" onclick="submitQuiz()">✅ Selesai & Nilai</button>`
+        }
+      </div>`;
+    container.appendChild(card);
+
+    // Dot
+    const dot = document.createElement('div');
+    dot.className = 'q-dot' + (i === 0 ? ' current' : '');
+    dot.id = 'dot-' + i;
+    dot.textContent = i+1;
+    dot.onclick = () => goTo(i);
+    dotNav.appendChild(dot);
+  });
+  updateProgress();
+}
+
+function selectOption(qIdx, oIdx) {
+  if (submitted) return;
+  answers[qIdx] = oIdx;
+  document.querySelectorAll(`#opts-${qIdx} .option-item`).forEach((el,j) => {
+    el.classList.toggle('selected', j === oIdx);
+  });
+  const dot = document.getElementById('dot-' + qIdx);
+  dot.classList.add('answered');
+  updateProgress();
+}
+
+function navigate(dir) {
+  goTo(current + dir);
+}
+
+function goTo(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  document.getElementById('q-' + current).classList.remove('active-q');
+  document.getElementById('dot-' + current).classList.remove('current');
+  current = idx;
+  document.getElementById('q-' + current).classList.add('active-q');
+  document.getElementById('dot-' + current).classList.add('current');
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = answers.filter(a => a !== null).length;
+  const pct = Math.round(answered / questions.length * 100);
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `Soal ${current+1} dari ${questions.length}`;
+  document.getElementById('prog-pct').textContent = `${answered} terjawab (${pct}%)`;
+}
+
+function submitQuiz() {
+  const unanswered = answers.filter(a => a === null).length;
+  if (unanswered > 0) {
+    if (!confirm(`Masih ada ${unanswered} soal belum dijawab. Lanjutkan penilaian?`)) return;
+  }
+  submitted = true;
+  let correct = 0;
+  questions.forEach((q, i) => {
+    const opts = document.querySelectorAll(`#opts-${i} .option-item`);
+    opts.forEach((el, j) => {
+      if (j === q.correct) el.classList.add('correct');
+      else if (j === answers[i] && j !== q.correct) el.classList.add('wrong');
+      el.style.pointerEvents = 'none';
+    });
+    const dot = document.getElementById('dot-' + i);
+    dot.classList.remove('answered','current');
+    if (answers[i] === q.correct) { correct++; dot.classList.add('correct-dot'); }
+    else { dot.classList.add('wrong-dot'); }
+  });
+
+  const score = Math.round(correct / questions.length * 100);
+  const scoreCard = document.getElementById('score-card');
+  document.getElementById('score-num').textContent = score;
+  document.getElementById('score-circle').style.background =
+    `conic-gradient(${score>=75?'#4CAF50':'#EF5350'} ${score*3.6}deg, #E0E0E0 0deg)`;
+  document.getElementById('score-msg').textContent =
+    score >= 90 ? '🏆 Luar Biasa!' : score >= 75 ? '🎉 Bagus Sekali!' : score >= 60 ? '👍 Cukup Baik' : '📚 Perlu Belajar Lagi';
+  document.getElementById('score-sub').textContent =
+    `Kamu menjawab ${correct} dari ${questions.length} soal dengan benar (Nilai: ${score})`;
+  scoreCard.classList.add('show');
+  document.getElementById('prog-bar').style.width = '100%';
+  document.getElementById('prog-label').textContent = 'Evaluasi selesai';
+  document.getElementById('prog-pct').textContent = `Nilai: ${score}/100`;
+}
+
+function resetQuiz() {
+  submitted = false;
+  answers = new Array(questions.length).fill(null);
+  current = 0;
+  document.getElementById('score-card').classList.remove('show');
+  buildQuiz();
+}
+
+// Init
+buildQuiz();
+</script>
+</body>
+</html>
